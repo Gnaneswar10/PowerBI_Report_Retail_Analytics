@@ -28,16 +28,19 @@ Field definitions are in `Data_Dictionary.csv`.
 ## What I did
 
 1. **Data preparation (Power Query):** cleaned and typed the CSV tables and handled missing delivery dates.
-2. **Data modelling:** related Sales to Customers, Products, Stores and Exchange Rates in a star schema.
-3. **DAX measures:** revenue, cost, profit, margin, order count and other KPIs.
+2. **Data modelling:** related Sales to Customers, Products and Stores in a star schema.
+3. **DAX measures:** sales, cost, profit, margin, order count, revenue per customer and revenue per product (USD list prices).
 4. **Report pages:** executive overview, product analytics and customer analytics, with slicers for drill-down.
 
 ## Insights the report surfaces
 
-- Top-performing products and the most profitable brands
-- Seasonal sales trends across the year
-- High-revenue countries, regions and stores
-- Customer distribution by geography and demographics
+- Computers are the largest category, at about 35% of revenue
+- Customers in the United States bring in about 54% of revenue
+- Adventure Works and Contoso are the two largest brands, at about 20% each
+
+## Known limitation
+
+The Sales query in the current `.pbix` keeps one line per order and drops some order dates during type conversion, so the report loads 10,129 of the 62,884 sales lines. The category, country and brand shares above also hold on the full CSV data, but totals and monthly trends in the report are understated. The fix is to remove the duplicate step on Order Number and parse Order Date with the en-US locale.
 
 ## How to open
 
